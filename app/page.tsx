@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import TopicCard from '@/components/home/TopicCard';
 import StarsDisplay from '@/components/home/StarsDisplay';
 import { TOPICS } from '@/lib/constants';
@@ -55,11 +56,29 @@ export default function HomePage() {
         ))}
       </motion.div>
 
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7, duration: 0.5 }}
+        className="w-full max-w-sm mt-4"
+      >
+        <Link href="/drawing">
+          <div className="bg-gradient-to-l from-pink-400 to-rose-500 rounded-2xl p-4 shadow-md text-white flex items-center gap-4 cursor-pointer active:scale-95 transition-transform">
+            <span className="text-4xl">🎌</span>
+            <div>
+              <h3 className="font-bold text-xl font-heebo">ציור אנימה</h3>
+              <p className="text-sm opacity-80 font-heebo">לומד לצייר נארוטו ופוקימון!</p>
+            </div>
+            <span className="mr-auto text-2xl">←</span>
+          </div>
+        </Link>
+      </motion.div>
+
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="mt-8 text-gray-400 text-sm"
+        transition={{ delay: 0.9 }}
+        className="mt-6 text-gray-400 text-sm"
       >
         🌍 לומדים אנגלית בטיול!
       </motion.p>
