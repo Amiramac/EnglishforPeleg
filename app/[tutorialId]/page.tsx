@@ -27,7 +27,6 @@ export default function TutorialPage() {
 
   return (
     <div className="min-h-screen p-6 max-w-lg mx-auto">
-      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -42,7 +41,6 @@ export default function TutorialPage() {
         </div>
       </motion.div>
 
-      {/* Progress dots */}
       <div className="flex gap-2 justify-center mb-5">
         {tutorial.steps.map((_, i) => (
           <button
@@ -55,7 +53,6 @@ export default function TutorialPage() {
         ))}
       </div>
 
-      {/* Step */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -78,7 +75,6 @@ export default function TutorialPage() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Navigation */}
       <div className="flex gap-3 mt-6">
         <button
           onClick={() => setCurrent(c => c - 1)}
